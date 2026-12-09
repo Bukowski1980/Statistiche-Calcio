@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import streamlit.components.v1 as components
@@ -54,9 +53,13 @@ st.markdown("""
     .custom-table td { padding: 8px 4px; vertical-align: middle; white-space: nowrap; }
     
     .custom-table .row-num { color: #666; font-weight: 600; width: 20px; font-size: 0.7rem; }
-    .custom-table .campionato { font-weight: 700; color: #ffffff; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
-    .custom-table .partite { color: #e0e0e0; font-weight: 600; text-align: center; }
-    .custom-table .si-val { color: #4ade80; font-weight: 700; text-align: center; }
+    .custom-table .campionato { font-weight: 700; color: #ffffff; max-width: 80px; overflow: hidden; text-overflow: ellipsis; }
+    
+    /* COLONNE NUMERICHE */
+    .col-partite { color: #e0e0e0; font-weight: 600; text-align: center; }
+    .col-pct { color: #ffffff; font-weight: 700; text-align: center; }
+    .col-si { color: #4ade80; font-weight: 700; text-align: center; }
+    .col-no { color: #ef4444; font-weight: 700; text-align: center; }
     
     /* PERCENTUALE CON BARRA */
     .pct-cell { display: flex; align-items: center; gap: 4px; min-width: 60px; }
@@ -64,9 +67,8 @@ st.markdown("""
     .pct-bar-fill { height: 100%; background: linear-gradient(90deg, #4ade80, #22d3ee); border-radius: 2px; }
     .pct-val { font-weight: 700; color: #ffffff; font-size: 0.7rem; min-width: 28px; text-align: right; }
     
-    .custom-table .roi-pos { color: #4ade80; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
-    .custom-table .roi-neg { color: #ef4444; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
-    .custom-table .quota { color: #e0e0e0; font-family: monospace; text-align: center; }
+    .col-roi-pos { color: #4ade80; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
+    .col-roi-neg { color: #ef4444; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
     
     /* BADGE VALUTAZIONE COMPATTI */
     .badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; }
@@ -169,7 +171,6 @@ def process_sheet(sheet_name):
     
     # Calcolo % SI specifico
     df['% SI'] = (df['SI'] / df['PARTITE'].replace(0, float('nan')) * 100).round(1)
-    df['QUOTA MIN'] = (df['PARTITE'] / df['SI'].replace(0, float('nan'))).round(2)
     df['ROI @1.80'] = ((df['SI'] / df['PARTITE'].replace(0, float('nan')) * 1.80) - 1)
     
     def valuta(roi):
@@ -233,8 +234,9 @@ for tab, sheet_name in zip(tabs, sheet_names):
         df_display = df_display.reset_index(drop=True)
         
         # ── TABELLA HTML OTTIMIZZATA MOBILE ──
+        # ORDINE RICHIESTO: # | CAMPIONATO | PARTITE | % | SI | NO | % (BARRA) | ROI | VAL
         table_html = """<table class="custom-table"><thead><tr>
-            <th>#</th><th>CAMP.</th><th>PART.</th><th>SI</th><th>%</th><th>QUOTA</th><th>ROI</th><th>VAL</th>
+            <th>#</th><th>CAMP.</th><th>PART.</th><th>%</th><th>SI</th><th>NO</th><th>% (BAR)</th><th>ROI</th><th>VAL</th>
         </tr></thead><tbody>"""
         
         for idx, row in df_display.iterrows():
@@ -242,29 +244,30 @@ for tab, sheet_name in zip(tabs, sheet_names):
             campionato = str(row['CAMPIONATO'])
             partite = int(row['PARTITE'])
             si = int(row['SI'])
+            no = int(row['NO'])
             pct_si = row['% SI']
-            quota = row['QUOTA MIN']
             roi = row['ROI @1.80']
             val_text = row['VALUTAZIONE']
             val_class = row['VAL_CLASS']
             
             roi_str = f"+{roi*100:.0f}%" if roi >= 0 else f"{roi*100:.0f}%"
-            roi_cls = "roi-pos" if roi >= 0 else "roi-neg"
+            roi_cls = "col-roi-pos" if roi >= 0 else "col-roi-neg"
             
             table_html += f"""<tr>
                 <td class="row-num">{rank}</td>
                 <td class="campionato" title="{campionato}">{campionato}</td>
-                <td class="partite">{partite}</td>
-                <td class="si-val">{si}</td>
+                <td class="col-partite">{partite}</td>
+                <td class="col-pct">{pct_si:.0f}%</td>
+                <td class="col-si">{si}</td>
+                <td class="col-no">{no}</td>
                 <td><div class="pct-cell"><div class="pct-bar-bg"><div class="pct-bar-fill" style="width: {min(pct_si, 100)}%"></div></div><div class="pct-val">{pct_si:.0f}%</div></div></td>
-                <td class="quota">{quota}</td>
                 <td class="{roi_cls}">{roi_str}</td>
                 <td><span class="badge badge-{val_class}">{val_text[:3]}</span></td>
             </tr>"""
         
         table_html += "</tbody></table>"
         
-        # Wrappa HTML completo
+        # Wrappa HTML completo per il rendering
         full_html_doc = f"""
         <!DOCTYPE html><html><head><style>
             body {{ margin: 0; padding: 0; background: transparent; }}
@@ -273,8 +276,9 @@ for tab, sheet_name in zip(tabs, sheet_names):
             .custom-table tbody tr {{ border-bottom: 1px solid #1a201d; }}
             .custom-table td {{ padding: 6px 3px; color: #e0e0e0; }}
             .row-num {{ color: #666; font-size: 10px; }} .campionato {{ font-weight: bold; color: white; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
-            .partite {{ text-align: center; }} .si-val {{ color: #4ade80; font-weight: bold; text-align: center; }} .quota {{ text-align: center; font-family: monospace; }}
-            .roi-pos {{ color: #4ade80; font-weight: bold; font-family: monospace; }} .roi-neg {{ color: #ef4444; font-weight: bold; font-family: monospace; }}
+            .col-partite {{ text-align: center; }} .col-pct {{ text-align: center; font-weight: bold; }} 
+            .col-si {{ color: #4ade80; font-weight: bold; text-align: center; }} .col-no {{ color: #ef4444; font-weight: bold; text-align: center; }}
+            .col-roi-pos {{ color: #4ade80; font-weight: bold; font-family: monospace; }} .col-roi-neg {{ color: #ef4444; font-weight: bold; font-family: monospace; }}
             .pct-cell {{ display: flex; align-items: center; gap: 4px; }}
             .pct-bar-bg {{ flex: 1; height: 3px; background: #1e2a25; border-radius: 2px; min-width: 15px; }}
             .pct-bar-fill {{ height: 100%; background: linear-gradient(90deg, #4ade80, #22d3ee); border-radius: 2px; }}
