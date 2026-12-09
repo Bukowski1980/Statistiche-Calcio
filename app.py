@@ -77,7 +77,7 @@ st.markdown("""
 st.markdown("""
 <div class="main-header">
     <div class="subtitle">ANALISI CAMPIONATI</div>
-    <h1>STATISTICHE<br>PER MERCATO</h1>
+    <h1>LE STATISTICHE DI BUKOWSKI<br></h1>
     <div class="file-info" id="fileInfo">Caricamento dati...</div>
 </div>
 """, unsafe_allow_html=True)
