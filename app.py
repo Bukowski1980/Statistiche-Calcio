@@ -1,6 +1,6 @@
+
 import streamlit as st
 import pandas as pd
-import plotly.express as px
 import streamlit.components.v1 as components
 from datetime import datetime
 import os
@@ -166,7 +166,8 @@ def process_sheet(sheet_name):
     df = df[df['CAMPIONATO'].notna() & (df['CAMPIONATO'].astype(str).str.strip() != '')]
     df = df.reset_index(drop=True)
     
-    df['% SUCCESSO'] = (df['SI'] / df['PARTITE'].replace(0, float('nan')) * 100).round(1)
+    # Calcolo % SI specifico
+    df['% SI'] = (df['SI'] / df['PARTITE'].replace(0, float('nan')) * 100).round(1)
     df['QUOTA MIN'] = (df['PARTITE'] / df['SI'].replace(0, float('nan'))).round(2)
     df['ROI @1.80'] = ((df['SI'] / df['PARTITE'].replace(0, float('nan')) * 1.80) - 1)
     
@@ -196,17 +197,17 @@ for tab, sheet_name in zip(tabs, sheet_names):
             continue
         
         # ── KPI CARDS COMPATTI ──
-        best_idx = df['% SUCCESSO'].idxmax()
+        best_idx = df['% SI'].idxmax()
         best_camp = df.loc[best_idx, 'CAMPIONATO']
-        best_pct = df.loc[best_idx, '% SUCCESSO']
-        media_successo = df['% SUCCESSO'].mean()
+        best_pct = df.loc[best_idx, '% SI']
+        media_si = df['% SI'].mean()
         n_ottimi_buoni = len(df[df['VAL_CLASS'].isin(['ottimo', 'buono'])])
         
         col1, col2, col3 = st.columns(3)
         with col1:
-            st.markdown(f'<div class="kpi-card"><div class="label">MIGLIOR</div><div class="value">{best_camp[:10].upper()}</div><div class="sub">{best_pct}%</div></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="kpi-card"><div class="label">MIGLIOR</div><div class="value">{best_camp[:10].upper()}</div><div class="sub">{best_pct}% SI</div></div>', unsafe_allow_html=True)
         with col2:
-            st.markdown(f'<div class="kpi-card"><div class="label">MEDIA %</div><div class="value">{media_successo:.1f}%</div><div class="sub">{len(df)} leghe</div></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="kpi-card"><div class="label">MEDIA % SI</div><div class="value">{media_si:.1f}%</div><div class="sub">{len(df)} leghe</div></div>', unsafe_allow_html=True)
         with col3:
             st.markdown(f'<div class="kpi-card"><div class="label">TOP</div><div class="value">{n_ottimi_buoni}</div><div class="sub">su {len(df)}</div></div>', unsafe_allow_html=True)
         
@@ -217,14 +218,14 @@ for tab, sheet_name in zip(tabs, sheet_names):
         with search_col:
             search_term = st.text_input("", placeholder="Cerca...", key=f"search_{sheet_name}", label_visibility="collapsed")
         with sort_col:
-            sort_option = st.selectbox("", options=["% successo", "ROI", "Partite"], key=f"sort_{sheet_name}", label_visibility="collapsed")
+            sort_option = st.selectbox("", options=["% SI", "ROI", "Partite"], key=f"sort_{sheet_name}", label_visibility="collapsed")
         
         # Filtra e ordina
         df_display = df.copy()
         if search_term:
             df_display = df_display[df_display['CAMPIONATO'].astype(str).str.contains(search_term, case=False, na=False)]
         
-        if sort_option == "% successo": df_display = df_display.sort_values('% SUCCESSO', ascending=False)
+        if sort_option == "% SI": df_display = df_display.sort_values('% SI', ascending=False)
         elif sort_option == "ROI": df_display = df_display.sort_values('ROI @1.80', ascending=False)
         elif sort_option == "Partite": df_display = df_display.sort_values('PARTITE', ascending=False)
         
@@ -232,14 +233,14 @@ for tab, sheet_name in zip(tabs, sheet_names):
         
         # ── TABELLA HTML OTTIMIZZATA MOBILE ──
         table_html = """<table class="custom-table"><thead><tr>
-            <th>#</th><th>CAMPIONATO</th><th>PARTITE</th><th>%</th><th>QUOTA</th><th>ROI</th><th>VAL</th>
+            <th>#</th><th>CAMPIONATO</th><th>PARTITE</th><th>% SI</th><th>QUOTA</th><th>ROI</th><th>VAL</th>
         </tr></thead><tbody>"""
         
         for idx, row in df_display.iterrows():
             rank = idx + 1
             campionato = str(row['CAMPIONATO'])
             partite = int(row['PARTITE'])
-            pct = row['% SUCCESSO']
+            pct_si = row['% SI']
             quota = row['QUOTA MIN']
             roi = row['ROI @1.80']
             val_text = row['VALUTAZIONE']
@@ -252,7 +253,7 @@ for tab, sheet_name in zip(tabs, sheet_names):
                 <td class="row-num">{rank}</td>
                 <td class="campionato" title="{campionato}">{campionato}</td>
                 <td class="partite">{partite}</td>
-                <td><div class="pct-cell"><div class="pct-bar-bg"><div class="pct-bar-fill" style="width: {min(pct, 100)}%"></div></div><div class="pct-val">{pct:.0f}%</div></div></td>
+                <td><div class="pct-cell"><div class="pct-bar-bg"><div class="pct-bar-fill" style="width: {min(pct_si, 100)}%"></div></div><div class="pct-val">{pct_si:.0f}%</div></div></td>
                 <td class="quota">{quota}</td>
                 <td class="{roi_cls}">{roi_str}</td>
                 <td><span class="badge badge-{val_class}">{val_text[:3]}</span></td>
@@ -283,18 +284,3 @@ for tab, sheet_name in zip(tabs, sheet_names):
         
         estimated_height = max(300, len(df_display) * 32 + 30)
         components.html(full_html_doc, height=estimated_height, scrolling=False)
-        
-        # ── GRAFICI (solo su desktop o se pochi dati) ──
-        if len(df_display) > 0:
-            st.markdown("<br>", unsafe_allow_html=True)
-            col_g1, col_g2 = st.columns(2)
-            
-            with col_g1:
-                fig = px.bar(df_display.head(8), x='CAMPIONATO', y='% SUCCESSO', color='% SUCCESSO', color_continuous_scale=['#1e2a25', '#4ade80'], title=f'Top % - {sheet_name}')
-                fig.update_layout(paper_bgcolor='#0a0f0d', plot_bgcolor='#0a0f0d', font=dict(color='#e0e0e0', size=10), margin=dict(l=10,r=10,t=30,b=40), xaxis=dict(tickangle=-45))
-                st.plotly_chart(fig, use_container_width=True)
-            
-            with col_g2:
-                fig2 = px.bar(df_display.head(8), x='CAMPIONATO', y='ROI @1.80', color='ROI @1.80', color_continuous_scale=['#ef4444', '#4ade80'], title=f'Top ROI - {sheet_name}')
-                fig2.update_layout(paper_bgcolor='#0a0f0d', plot_bgcolor='#0a0f0d', font=dict(color='#e0e0e0', size=10), margin=dict(l=10,r=10,t=30,b=40), xaxis=dict(tickangle=-45))
-                st.plotly_chart(fig2, use_container_width=True)
