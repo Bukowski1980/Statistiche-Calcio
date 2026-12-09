@@ -54,21 +54,22 @@ st.markdown("""
     .custom-table td { padding: 8px 4px; vertical-align: middle; white-space: nowrap; }
     
     .custom-table .row-num { color: #666; font-weight: 600; width: 20px; font-size: 0.7rem; }
-    .custom-table .campionato { font-weight: 700; color: #ffffff; max-width: 100px; overflow: hidden; text-overflow: ellipsis; }
+    .custom-table .campionato { font-weight: 700; color: #ffffff; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
     .custom-table .partite { color: #e0e0e0; font-weight: 600; text-align: center; }
+    .custom-table .si-val { color: #4ade80; font-weight: 700; text-align: center; }
     
     /* PERCENTUALE CON BARRA */
-    .pct-cell { display: flex; align-items: center; gap: 6px; min-width: 70px; }
-    .pct-bar-bg { flex: 1; height: 4px; background-color: #1e2a25; border-radius: 2px; overflow: hidden; min-width: 30px; }
+    .pct-cell { display: flex; align-items: center; gap: 4px; min-width: 60px; }
+    .pct-bar-bg { flex: 1; height: 4px; background-color: #1e2a25; border-radius: 2px; overflow: hidden; min-width: 20px; }
     .pct-bar-fill { height: 100%; background: linear-gradient(90deg, #4ade80, #22d3ee); border-radius: 2px; }
-    .pct-val { font-weight: 700; color: #ffffff; font-size: 0.75rem; min-width: 35px; text-align: right; }
+    .pct-val { font-weight: 700; color: #ffffff; font-size: 0.7rem; min-width: 28px; text-align: right; }
     
     .custom-table .roi-pos { color: #4ade80; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
     .custom-table .roi-neg { color: #ef4444; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
     .custom-table .quota { color: #e0e0e0; font-family: monospace; text-align: center; }
     
     /* BADGE VALUTAZIONE COMPATTI */
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; }
     .badge-ottimo { background-color: #4ade80; color: #000; }
     .badge-buono { background-color: #22d3ee; color: #000; }
     .badge-medio { background-color: #fbbf24; color: #000; }
@@ -233,13 +234,14 @@ for tab, sheet_name in zip(tabs, sheet_names):
         
         # ── TABELLA HTML OTTIMIZZATA MOBILE ──
         table_html = """<table class="custom-table"><thead><tr>
-            <th>#</th><th>CAMPIONATO</th><th>PARTITE</th><th>% SI</th><th>QUOTA</th><th>ROI</th><th>VAL</th>
+            <th>#</th><th>CAMP.</th><th>PART.</th><th>SI</th><th>%</th><th>QUOTA</th><th>ROI</th><th>VAL</th>
         </tr></thead><tbody>"""
         
         for idx, row in df_display.iterrows():
             rank = idx + 1
             campionato = str(row['CAMPIONATO'])
             partite = int(row['PARTITE'])
+            si = int(row['SI'])
             pct_si = row['% SI']
             quota = row['QUOTA MIN']
             roi = row['ROI @1.80']
@@ -253,6 +255,7 @@ for tab, sheet_name in zip(tabs, sheet_names):
                 <td class="row-num">{rank}</td>
                 <td class="campionato" title="{campionato}">{campionato}</td>
                 <td class="partite">{partite}</td>
+                <td class="si-val">{si}</td>
                 <td><div class="pct-cell"><div class="pct-bar-bg"><div class="pct-bar-fill" style="width: {min(pct_si, 100)}%"></div></div><div class="pct-val">{pct_si:.0f}%</div></div></td>
                 <td class="quota">{quota}</td>
                 <td class="{roi_cls}">{roi_str}</td>
@@ -269,18 +272,18 @@ for tab, sheet_name in zip(tabs, sheet_names):
             .custom-table thead th {{ background-color: #111816; color: #8a8a8a; padding: 6px 3px; text-align: left; border-bottom: 1px solid #1e2a25; text-transform: uppercase; font-size: 10px; }}
             .custom-table tbody tr {{ border-bottom: 1px solid #1a201d; }}
             .custom-table td {{ padding: 6px 3px; color: #e0e0e0; }}
-            .row-num {{ color: #666; font-size: 10px; }} .campionato {{ font-weight: bold; color: white; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
-            .partite {{ text-align: center; }} .quota {{ text-align: center; font-family: monospace; }}
+            .row-num {{ color: #666; font-size: 10px; }} .campionato {{ font-weight: bold; color: white; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+            .partite {{ text-align: center; }} .si-val {{ color: #4ade80; font-weight: bold; text-align: center; }} .quota {{ text-align: center; font-family: monospace; }}
             .roi-pos {{ color: #4ade80; font-weight: bold; font-family: monospace; }} .roi-neg {{ color: #ef4444; font-weight: bold; font-family: monospace; }}
             .pct-cell {{ display: flex; align-items: center; gap: 4px; }}
-            .pct-bar-bg {{ flex: 1; height: 3px; background: #1e2a25; border-radius: 2px; min-width: 20px; }}
+            .pct-bar-bg {{ flex: 1; height: 3px; background: #1e2a25; border-radius: 2px; min-width: 15px; }}
             .pct-bar-fill {{ height: 100%; background: linear-gradient(90deg, #4ade80, #22d3ee); border-radius: 2px; }}
-            .pct-val {{ font-weight: bold; font-size: 11px; min-width: 28px; text-align: right; }}
-            .badge {{ padding: 2px 6px; border-radius: 10px; font-size: 9px; font-weight: bold; }}
+            .pct-val {{ font-weight: bold; font-size: 10px; min-width: 24px; text-align: right; }}
+            .badge {{ padding: 2px 5px; border-radius: 8px; font-size: 8px; font-weight: bold; }}
             .badge-ottimo {{ background: #4ade80; color: black; }} .badge-buono {{ background: #22d3ee; color: black; }}
             .badge-medio {{ background: #fbbf24; color: black; }} .badge-scarso {{ background: #ef4444; color: white; }}
         </style></head><body>{table_html}</body></html>
         """
         
-        estimated_height = max(300, len(df_display) * 32 + 30)
+        estimated_height = max(300, len(df_display) * 30 + 30)
         components.html(full_html_doc, height=estimated_height, scrolling=False)
