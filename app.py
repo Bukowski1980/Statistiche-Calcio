@@ -85,25 +85,28 @@ st.markdown("""
 # ═══════════════════════════════════════════════════════════════
 # ═══════════════════════════════════════════════════════════════
 # ═══════════════════════════════════════════════════════════════
+# ═══════════════════════════════════════════════════════════════
 # HEADER CON FOTO BUKOWSKI
 # ═══════════════════════════════════════════════════════════════
-col_img, col_text = st.columns([1, 1.2])
+foto_path = "Bukowski.jpeg"
+if os.path.exists(foto_path):
+    with open(foto_path, "rb") as f:
+        import base64
+        foto_base64 = base64.b64encode(f.read()).decode()
+        foto_src = f"data:image/jpeg;base64,{foto_base64}"
+else:
+    foto_src = ""
 
-with col_img:
-    foto_path = "Bukowski.jpeg"
-    if os.path.exists(foto_path):
-        st.image(foto_path, width=120, use_container_width=False)
-    else:
-        st.write("")
-
-with col_text:
-    st.markdown("""
-    <div style="margin-top: 15px; margin-left: -30px;">
+st.markdown(f"""
+<div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+    <img src="{foto_src}" style="width: 120px; height: auto; border-radius: 8px;">
+    <div>
         <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
         <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
         <div style="font-size: 0.75rem; color: #666; margin-top: 5px;" id="fileInfo">Caricamento dati...</div>
     </div>
-    """, unsafe_allow_html=True)
+</div>
+""", unsafe_allow_html=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
 
