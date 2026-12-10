@@ -19,27 +19,49 @@ st.markdown("""
     .main-header .subtitle { font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
     .main-header .file-info { font-size: 0.75rem; color: #666; margin-top: 5px; }
     
-        /* TAB PERSONALIZZATI OTTIMIZZATI MOBILE */
+        /* TAB PERSONALIZZATI - ROSSO ACCESO */
     .stTabs [data-baseweb="tab-list"] { 
         gap: 6px; 
         background-color: transparent; 
         overflow-x: auto;
         padding: 5px 0;
     }
+    
+    /* Stile base per tutti i tab */
     .stTabs [data-baseweb="tab"] { 
         background-color: #1a1f1d; 
-        color: #ffffff; 
-        border: 2px solid #2a302d; 
+        color: #ff3b3b; /* Rosso acceso per il testo */
+        border: 2px solid #ff3b3b; /* Bordo rosso acceso */
         border-radius: 8px; 
         padding: 10px 14px; 
         font-size: 0.85rem; 
         font-weight: 700; 
         white-space: nowrap; 
         transition: all 0.3s;
+        text-transform: uppercase;
     }
+    
+    /* Effetto hover */
     .stTabs [data-baseweb="tab"]:hover { 
         transform: translateY(-2px); 
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3); 
+        box-shadow: 0 4px 15px rgba(255, 59, 59, 0.4); 
+        background-color: #2a1f1f;
+    }
+    
+    /* Tab SELEZIONATO: sfondo rosso pieno, testo nero (massimo contrasto) */
+    .stTabs [data-baseweb="tab"][aria-selected="true"] { 
+        background-color: #ff3b3b; 
+        color: #000000; 
+        border-color: #ff3b3b; 
+        box-shadow: 0 0 20px rgba(255, 59, 59, 0.6);
+    }
+    
+    /* Ottimizzazione mobile per leggibilità */
+    @media (max-width: 768px) {
+        .stTabs [data-baseweb="tab"] { 
+            font-size: 0.75rem; 
+            padding: 8px 10px; 
+        }
     }
     
     /* Tab selezionato: sfondo colorato con testo nero (massimo contrasto) */
