@@ -94,7 +94,7 @@ st.markdown("""
 # ═══════════════════════════════════════════════════════════════
 st.markdown("""
 <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
-    <img src="bukowski.jpeg" alt="bukowski" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);">
+    <img src="   <img src="https://raw.githubusercontent.com/Bukowski1980/Statistiche-Calculo/main/Bukowski.jpeg"" alt="bukowski" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);">
     <div>
         <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
         <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
