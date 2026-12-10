@@ -15,10 +15,7 @@ st.markdown("""
     /* TEMA DARK GLOBALE */
     .stApp { background-color: #0a0f0d; color: #e0e0e0; }
     
-    /* HEADER COMPATTO CON FOTO */
-    .main-header h1 { font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1; }
-    @media (min-width: 768px) { .main-header h1 { font-size: 3rem; } }
-    
+    /* HEADER COMPATTO */
     .main-header .subtitle { font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
     .main-header .file-info { font-size: 0.75rem; color: #666; margin-top: 5px; }
     
@@ -31,7 +28,7 @@ st.markdown("""
     }
     .stTabs [data-baseweb="tab"][aria-selected="true"] { background-color: #4ade80; color: #000; border-color: #4ade80; }
     
-    /* CARD RIASSUNTIVE (KPI) - Più compatte */
+    /* CARD RIASSUNTIVE (KPI) */
     .kpi-card { background: linear-gradient(145deg, #111816 0%, #0d1210 100%); border: 1px solid #1e2a25; border-radius: 8px; padding: 12px 15px; margin-bottom: 8px; }
     .kpi-card .label { font-size: 0.6rem; color: #8a8a8a; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
     .kpi-card .value { font-size: 1.5rem; font-weight: 800; color: #ffffff; margin: 0; }
@@ -55,13 +52,11 @@ st.markdown("""
     .custom-table .row-num { color: #666; font-weight: 600; width: 20px; font-size: 0.7rem; }
     .custom-table .campionato { font-weight: 700; color: #ffffff; max-width: 80px; overflow: hidden; text-overflow: ellipsis; }
     
-    /* COLONNE NUMERICHE */
     .col-partite { color: #e0e0e0; font-weight: 600; text-align: center; }
     .col-pct { color: #ffffff; font-weight: 700; text-align: center; }
     .col-si { color: #4ade80; font-weight: 700; text-align: center; }
     .col-no { color: #ef4444; font-weight: 700; text-align: center; }
     
-    /* PERCENTUALE CON BARRA */
     .pct-cell { display: flex; align-items: center; gap: 4px; min-width: 60px; }
     .pct-bar-bg { flex: 1; height: 4px; background-color: #1e2a25; border-radius: 2px; overflow: hidden; min-width: 20px; }
     .pct-bar-fill { height: 100%; background: linear-gradient(90deg, #4ade80, #22d3ee); border-radius: 2px; }
@@ -70,21 +65,17 @@ st.markdown("""
     .col-roi-pos { color: #4ade80; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
     .col-roi-neg { color: #ef4444; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
     
-    /* BADGE VALUTAZIONE COMPATTI */
     .badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; }
     .badge-ottimo { background-color: #4ade80; color: #000; }
     .badge-buono { background-color: #22d3ee; color: #000; }
     .badge-medio { background-color: #fbbf24; color: #000; }
     .badge-scarso { background-color: #ef4444; color: #fff; }
     
-    /* SEARCH BAR & SELECTBOX */
     .search-container input, [data-baseweb="select"] > div { background-color: #111816 !important; border: 1px solid #1e2a25 !important; color: #e0e0e0 !important; border-radius: 6px !important; font-size: 0.8rem !important; }
     [data-baseweb="select"] > div > div { color: #e0e0e0 !important; }
     
-    /* NASCONDI ELEMENTI STREAMLIT DEFAULT */
     #MainMenu {visibility: hidden;} footer {visibility: hidden;} .stDeployButton {display: none;}
     
-    /* UPLOAD AREA CUSTOM */
     .upload-box { background: #111816; border: 2px dashed #1e2a25; border-radius: 8px; padding: 20px; text-align: center; margin: 15px 0; }
 </style>
 """, unsafe_allow_html=True)
@@ -94,7 +85,7 @@ st.markdown("""
 # ═══════════════════════════════════════════════════════════════
 st.markdown("""
 <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
-        <img src="https://raw.githubusercontent.com/Bukowski1980/Statistiche-Calculo/main/Bukowski.jpeg" alt="Bukowski" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #4ade80;">; border: 3px solid #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);">
+    <img src="https://raw.githubusercontent.com/Bukowski1980/Statistiche-Calculo/main/Bukowski.jpeg" alt="Bukowski" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);">
     <div>
         <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
         <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
@@ -200,7 +191,6 @@ for tab, sheet_name in zip(tabs, sheet_names):
             st.error(f"❌ Errore lettura '{sheet_name}'")
             continue
         
-        # ── KPI CARDS COMPATTI ──
         best_idx = df['% SI'].idxmax()
         best_camp = df.loc[best_idx, 'CAMPIONATO']
         best_pct = df.loc[best_idx, '% SI']
@@ -217,14 +207,12 @@ for tab, sheet_name in zip(tabs, sheet_names):
         
         st.markdown("<br>", unsafe_allow_html=True)
         
-        # ── SEARCH & SORT COMPATTI ──
         search_col, sort_col = st.columns([2, 1])
         with search_col:
             search_term = st.text_input("", placeholder="Cerca...", key=f"search_{sheet_name}", label_visibility="collapsed")
         with sort_col:
             sort_option = st.selectbox("", options=["% SI", "ROI", "Partite"], key=f"sort_{sheet_name}", label_visibility="collapsed")
         
-        # Filtra e ordina
         df_display = df.copy()
         if search_term:
             df_display = df_display[df_display['CAMPIONATO'].astype(str).str.contains(search_term, case=False, na=False)]
@@ -235,8 +223,6 @@ for tab, sheet_name in zip(tabs, sheet_names):
         
         df_display = df_display.reset_index(drop=True)
         
-        # ── TABELLA HTML OTTIMIZZATA MOBILE ──
-        # ORDINE: # | CAMP. | PART. | % | SI | NO | % (BAR) | ROI | VAL
         table_html = """<table class="custom-table"><thead><tr>
             <th>#</th><th>CAMP.</th><th>PART.</th><th>%</th><th>SI</th><th>NO</th><th>% (BAR)</th><th>ROI</th><th>VAL</th>
         </tr></thead><tbody>"""
@@ -269,7 +255,6 @@ for tab, sheet_name in zip(tabs, sheet_names):
         
         table_html += "</tbody></table>"
         
-        # Wrappa HTML completo per il rendering
         full_html_doc = f"""
         <!DOCTYPE html><html><head><style>
             body {{ margin: 0; padding: 0; background: transparent; }}
