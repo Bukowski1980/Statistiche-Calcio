@@ -15,7 +15,7 @@ st.markdown("""
     /* TEMA DARK GLOBALE */
     .stApp { background-color: #0a0f0d; color: #e0e0e0; }
     
-    /* HEADER COMPATTO */
+    /* HEADER COMPATTO CON FOTO */
     .main-header h1 { font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1; }
     @media (min-width: 768px) { .main-header h1 { font-size: 3rem; } }
     
@@ -90,18 +90,15 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
-# HEADER
+# HEADER CON FOTO BUKOWSKI
 # ═══════════════════════════════════════════════════════════════
-    st.markdown("""
-<div class="main-header" style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
-    <!-- FOTO BUKOWSKI -->
+st.markdown("""
+<div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
     <img src="bukowski.png" alt="Bukowski" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);">
-    
-    <!-- TESTO -->
     <div>
-        <div class="subtitle">ANALISI CAMPIONATI</div>
-        <h1 style="margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
-        <div class="file-info" id="fileInfo">Caricamento dati...</div>
+        <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
+        <div style="font-size: 0.75rem; color: #666; margin-top: 5px;" id="fileInfo">Caricamento dati...</div>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -175,7 +172,6 @@ def process_sheet(sheet_name):
     df = df[df['CAMPIONATO'].notna() & (df['CAMPIONATO'].astype(str).str.strip() != '')]
     df = df.reset_index(drop=True)
     
-    # Calcolo % SI specifico
     df['% SI'] = (df['SI'] / df['PARTITE'].replace(0, float('nan')) * 100).round(1)
     df['ROI @1.80'] = ((df['SI'] / df['PARTITE'].replace(0, float('nan')) * 1.80) - 1)
     
@@ -240,7 +236,7 @@ for tab, sheet_name in zip(tabs, sheet_names):
         df_display = df_display.reset_index(drop=True)
         
         # ── TABELLA HTML OTTIMIZZATA MOBILE ──
-        # ORDINE RICHIESTO: # | CAMPIONATO | PARTITE | % | SI | NO | % (BARRA) | ROI | VAL
+        # ORDINE: # | CAMP. | PART. | % | SI | NO | % (BAR) | ROI | VAL
         table_html = """<table class="custom-table"><thead><tr>
             <th>#</th><th>CAMP.</th><th>PART.</th><th>%</th><th>SI</th><th>NO</th><th>% (BAR)</th><th>ROI</th><th>VAL</th>
         </tr></thead><tbody>"""
