@@ -83,21 +83,21 @@ st.markdown("""
 # ═══════════════════════════════════════════════════════════════
 # ═══════════════════════════════════════════════════════════════
 # ═══════════════════════════════════════════════════════════════
+# ═══════════════════════════════════════════════════════════════
 # HEADER CON FOTO BUKOWSKI
 # ═══════════════════════════════════════════════════════════════
-col_img, col_text = st.columns([1, 4])
+col_img, col_text = st.columns([1, 3])
 
 with col_img:
-    # Legge la foto direttamente dal repository (funziona sempre!)
     foto_path = "Bukowski.jpeg"
     if os.path.exists(foto_path):
-        st.image(foto_path, width=80, use_container_width=False)
+        st.image(foto_path, width=120, use_container_width=False)
     else:
         st.write("")
 
 with col_text:
     st.markdown("""
-    <div style="margin-top: 10px;">
+    <div style="margin-top: 15px;">
         <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
         <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
         <div style="font-size: 0.75rem; color: #666; margin-top: 5px;" id="fileInfo">Caricamento dati...</div>
