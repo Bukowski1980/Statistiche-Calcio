@@ -21,8 +21,7 @@ st.markdown("""
     .main-header .file-info { font-size: 0.75rem; color: #666; margin-top: 5px; }
     
     /* ═══════════════════════════════════════════════════════════
-       TAB PERSONALIZZATI - ROSSO ACCESO CON TESTO BIANCO FORZATO
-       ═══════════════════════════════════════════════════════════ */
+           /* TAB PERSONALIZZATI - GIALLO ACCESO */
     .stTabs [data-baseweb="tab-list"] { 
         gap: 6px; 
         background-color: transparent; 
@@ -30,7 +29,7 @@ st.markdown("""
         padding: 5px 0;
     }
     
-    /* FORZA IL BIANCO SU TUTTI GLI ELEMENTI INTERNI DEL TAB */
+    /* FORZA IL BIANCO SU TUTTI GLI ELEMENTI INTERNI DEL TAB INATTIVO */
     .stTabs [data-baseweb="tab"],
     .stTabs [data-baseweb="tab"] *,
     .stTabs [data-baseweb="tab"] span,
@@ -40,10 +39,10 @@ st.markdown("""
         font-weight: 700 !important;
     }
     
-    /* Stile contenitore tab */
+    /* Stile contenitore tab inattivo */
     .stTabs [data-baseweb="tab"] {
         background-color: #1a1f1d !important;
-        border: 2px solid #ff3b3b !important;
+        border: 2px solid #FFD700 !important; /* Bordo giallo acceso */
         border-radius: 8px;
         padding: 10px 14px;
         font-size: 0.85rem;
@@ -53,21 +52,21 @@ st.markdown("""
         opacity: 1 !important;
     }
     
-    /* Hover */
+    /* Hover: diventa giallo con testo nero */
     .stTabs [data-baseweb="tab"]:hover {
-        background-color: #ff3b3b !important;
+        background-color: #FFD700 !important;
         transform: translateY(-2px);
-        box-shadow: 0 4px 15px rgba(255, 59, 59, 0.5);
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
     }
     .stTabs [data-baseweb="tab"]:hover * {
         color: #000000 !important;
     }
     
-    /* Tab SELEZIONATO: rosso pieno, testo nero */
+    /* Tab SELEZIONATO: giallo pieno, testo nero (massimo contrasto) */
     .stTabs [data-baseweb="tab"][aria-selected="true"] {
-        background-color: #ff3b3b !important;
-        border-color: #ff3b3b !important;
-        box-shadow: 0 0 20px rgba(255, 59, 59, 0.6);
+        background-color: #FFD700 !important;
+        border-color: #FFD700 !important;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
     }
     .stTabs [data-baseweb="tab"][aria-selected="true"] * {
         color: #000000 !important;
