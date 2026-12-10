@@ -19,20 +19,57 @@ st.markdown("""
     .main-header .subtitle { font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
     .main-header .file-info { font-size: 0.75rem; color: #666; margin-top: 5px; }
     
-     /* TAB PERSONALIZZATI CON COLORI VIVACI */
-    .stTabs [data-baseweb="tab-list"] { gap: 6px; background-color: transparent; overflow-x: auto; }
-    .stTabs [data-baseweb="tab"] { 
-        background-color: #1a1f1d; color: #ffffff; border: 2px solid #2a302d; 
-        border-radius: 8px; padding: 10px 16px; font-size: 0.85rem; font-weight: 700; 
-        white-space: nowrap; transition: all 0.3s; text-transform: uppercase;
-        letter-spacing: 0.5px;
+        /* TAB PERSONALIZZATI OTTIMIZZATI MOBILE */
+    .stTabs [data-baseweb="tab-list"] { 
+        gap: 6px; 
+        background-color: transparent; 
+        overflow-x: auto;
+        padding: 5px 0;
     }
-    .stTabs [data-baseweb="tab"]:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .stTabs [data-baseweb="tab"] { 
+        background-color: #1a1f1d; 
+        color: #ffffff; 
+        border: 2px solid #2a302d; 
+        border-radius: 8px; 
+        padding: 10px 14px; 
+        font-size: 0.85rem; 
+        font-weight: 700; 
+        white-space: nowrap; 
+        transition: all 0.3s;
+    }
+    .stTabs [data-baseweb="tab"]:hover { 
+        transform: translateY(-2px); 
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3); 
+    }
     
-    /* COLORI SPECIFICI PER OGNI MERCATO */
+    /* Tab selezionato: sfondo colorato con testo nero (massimo contrasto) */
     .stTabs [data-baseweb="tab"][aria-selected="true"] { 
-        background-color: #4ade80; color: #000; border-color: #4ade80; 
+        background-color: #4ade80; 
+        color: #000000; 
+        border-color: #4ade80; 
         box-shadow: 0 0 15px rgba(74, 222, 128, 0.5);
+    }
+    
+    /* COLORI BORDO PER OGNI TAB (non selezionato) */
+    .stTabs [data-baseweb="tab-list"] button:nth-child(1) { border-color: #4ade80; }
+    .stTabs [data-baseweb="tab-list"] button:nth-child(2) { border-color: #3b82f6; }
+    .stTabs [data-baseweb="tab-list"] button:nth-child(3) { border-color: #f97316; }
+    .stTabs [data-baseweb="tab-list"] button:nth-child(4) { border-color: #ef4444; }
+    .stTabs [data-baseweb="tab-list"] button:nth-child(5) { border-color: #a855f7; }
+    
+    /* Tab selezionato: colore pieno */
+    .stTabs [data-baseweb="tab-list"] button:nth-child(1)[aria-selected="true"] { background-color: #4ade80; border-color: #4ade80; }
+    .stTabs [data-baseweb="tab-list"] button:nth-child(2)[aria-selected="true"] { background-color: #3b82f6; border-color: #3b82f6; }
+    .stTabs [data-baseweb="tab-list"] button:nth-child(3)[aria-selected="true"] { background-color: #f97316; border-color: #f97316; }
+    .stTabs [data-baseweb="tab-list"] button:nth-child(4)[aria-selected="true"] { background-color: #ef4444; border-color: #ef4444; }
+    .stTabs [data-baseweb="tab-list"] button:nth-child(5)[aria-selected="true"] { background-color: #a855f7; border-color: #a855f7; }
+    
+    /* Ottimizzazione mobile */
+    @media (max-width: 768px) {
+        .stTabs [data-baseweb="tab"] { 
+            font-size: 0.75rem; 
+            padding: 8px 10px; 
+        }
     }
     
     /* CARD RIASSUNTIVE (KPI) */
