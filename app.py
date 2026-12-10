@@ -3,6 +3,7 @@ import pandas as pd
 import streamlit.components.v1 as components
 from datetime import datetime
 import os
+import base64
 from io import BytesIO
 
 # ═══════════════════════════════════════════════════════════════
@@ -19,7 +20,9 @@ st.markdown("""
     .main-header .subtitle { font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
     .main-header .file-info { font-size: 0.75rem; color: #666; margin-top: 5px; }
     
-       /* TAB PERSONALIZZATI - ROSSO ACCESO E BIANCO LEGGIBILE */
+    /* ═══════════════════════════════════════════════════════════
+       TAB PERSONALIZZATI - ROSSO ACCESO CON TESTO BIANCO FORZATO
+       ═══════════════════════════════════════════════════════════ */
     .stTabs [data-baseweb="tab-list"] { 
         gap: 6px; 
         background-color: transparent; 
@@ -27,98 +30,54 @@ st.markdown("""
         padding: 5px 0;
     }
     
-    /* FORZA IL COLORE BIANCO SU TUTTI I TAB (anche inattivi/su mobile) */
+    /* FORZA IL BIANCO SU TUTTI GLI ELEMENTI INTERNI DEL TAB */
     .stTabs [data-baseweb="tab"],
+    .stTabs [data-baseweb="tab"] *,
     .stTabs [data-baseweb="tab"] span,
-    .stTabs [data-baseweb="tab"] div {
-        color: #ffffff !important; /* Bianco brillante forzato */
+    .stTabs [data-baseweb="tab"] div,
+    .stTabs [data-baseweb="tab"] p {
+        color: #ffffff !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Stile contenitore tab */
+    .stTabs [data-baseweb="tab"] {
         background-color: #1a1f1d !important;
-        border: 2px solid #ff3b3b !important; /* Bordo rosso acceso sempre visibile */
-        border-radius: 8px; 
-        padding: 10px 14px; 
-        font-size: 0.85rem; 
-        font-weight: 700; 
-        white-space: nowrap; 
+        border: 2px solid #ff3b3b !important;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        white-space: nowrap;
         transition: all 0.3s;
         text-transform: uppercase;
-        opacity: 1 !important; /* Rimuove l'effetto "sbiadito" di Streamlit */
+        opacity: 1 !important;
     }
     
-    /* Effetto hover */
-    .stTabs [data-baseweb="tab"]:hover { 
-        transform: translateY(-2px); 
-        box-shadow: 0 4px 15px rgba(255, 59, 59, 0.4); 
-        background-color: #2a1f1f !important;
+    /* Hover */
+    .stTabs [data-baseweb="tab"]:hover {
+        background-color: #ff3b3b !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 59, 59, 0.5);
+    }
+    .stTabs [data-baseweb="tab"]:hover * {
+        color: #000000 !important;
     }
     
-    /* Tab SELEZIONATO: sfondo rosso pieno, testo nero (massimo contrasto) */
-    .stTabs [data-baseweb="tab"][aria-selected="true"],
-    .stTabs [data-baseweb="tab"][aria-selected="true"] span,
-    .stTabs [data-baseweb="tab"][aria-selected="true"] div {
-        background-color: #ff3b3b !important; 
-        color: #000000 !important; 
-        border-color: #ff3b3b !important; 
+    /* Tab SELEZIONATO: rosso pieno, testo nero */
+    .stTabs [data-baseweb="tab"][aria-selected="true"] {
+        background-color: #ff3b3b !important;
+        border-color: #ff3b3b !important;
         box-shadow: 0 0 20px rgba(255, 59, 59, 0.6);
     }
+    .stTabs [data-baseweb="tab"][aria-selected="true"] * {
+        color: #000000 !important;
+    }
     
-    /* Ottimizzazione mobile per leggibilità */
+    /* Mobile ottimizzato */
     @media (max-width: 768px) {
-        .stTabs [data-baseweb="tab"] { 
-            font-size: 0.75rem; 
-            padding: 8px 10px; 
-        }
-    }
-    
-    /* Effetto hover */
-    .stTabs [data-baseweb="tab"]:hover { 
-        transform: translateY(-2px); 
-        box-shadow: 0 4px 15px rgba(255, 59, 59, 0.4); 
-        background-color: #2a1f1f;
-    }
-    
-    /* Tab SELEZIONATO: sfondo rosso pieno, testo nero (massimo contrasto) */
-    .stTabs [data-baseweb="tab"][aria-selected="true"] { 
-        background-color: #ff3b3b; 
-        color: #000000; 
-        border-color: #ff3b3b; 
-        box-shadow: 0 0 20px rgba(255, 59, 59, 0.6);
-    }
-    
-    /* Ottimizzazione mobile per leggibilità */
-    @media (max-width: 768px) {
-        .stTabs [data-baseweb="tab"] { 
-            font-size: 0.75rem; 
-            padding: 8px 10px; 
-        }
-    }
-    
-    /* Tab selezionato: sfondo colorato con testo nero (massimo contrasto) */
-    .stTabs [data-baseweb="tab"][aria-selected="true"] { 
-        background-color: #4ade80; 
-        color: #000000; 
-        border-color: #4ade80; 
-        box-shadow: 0 0 15px rgba(74, 222, 128, 0.5);
-    }
-    
-    /* COLORI BORDO PER OGNI TAB (non selezionato) */
-    .stTabs [data-baseweb="tab-list"] button:nth-child(1) { border-color: #4ade80; }
-    .stTabs [data-baseweb="tab-list"] button:nth-child(2) { border-color: #3b82f6; }
-    .stTabs [data-baseweb="tab-list"] button:nth-child(3) { border-color: #f97316; }
-    .stTabs [data-baseweb="tab-list"] button:nth-child(4) { border-color: #ef4444; }
-    .stTabs [data-baseweb="tab-list"] button:nth-child(5) { border-color: #a855f7; }
-    
-    /* Tab selezionato: colore pieno */
-    .stTabs [data-baseweb="tab-list"] button:nth-child(1)[aria-selected="true"] { background-color: #4ade80; border-color: #4ade80; }
-    .stTabs [data-baseweb="tab-list"] button:nth-child(2)[aria-selected="true"] { background-color: #3b82f6; border-color: #3b82f6; }
-    .stTabs [data-baseweb="tab-list"] button:nth-child(3)[aria-selected="true"] { background-color: #f97316; border-color: #f97316; }
-    .stTabs [data-baseweb="tab-list"] button:nth-child(4)[aria-selected="true"] { background-color: #ef4444; border-color: #ef4444; }
-    .stTabs [data-baseweb="tab-list"] button:nth-child(5)[aria-selected="true"] { background-color: #a855f7; border-color: #a855f7; }
-    
-    /* Ottimizzazione mobile */
-    @media (max-width: 768px) {
-        .stTabs [data-baseweb="tab"] { 
-            font-size: 0.75rem; 
-            padding: 8px 10px; 
+        .stTabs [data-baseweb="tab"] {
+            font-size: 0.75rem;
+            padding: 8px 10px;
         }
     }
     
@@ -175,17 +134,11 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
-# ═══════════════════════════════════════════════════════════════
-# ═══════════════════════════════════════════════════════════════
-# ═══════════════════════════════════════════════════════════════
-# ═══════════════════════════════════════════════════════════════
-# ═══════════════════════════════════════════════════════════════
-# HEADER CON FOTO BUKOWSKI
+# HEADER CON FOTO BUKOWSKI (base64 per funzionamento garantito)
 # ═══════════════════════════════════════════════════════════════
 foto_path = "Bukowski.jpeg"
 if os.path.exists(foto_path):
     with open(foto_path, "rb") as f:
-        import base64
         foto_base64 = base64.b64encode(f.read()).decode()
         foto_src = f"data:image/jpeg;base64,{foto_base64}"
 else:
@@ -201,8 +154,6 @@ st.markdown(f"""
     </div>
 </div>
 """, unsafe_allow_html=True)
-
-st.markdown("<br>", unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
 # CARICAMENTO DATI AUTOMATICO O MANUALE
