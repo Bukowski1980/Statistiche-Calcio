@@ -82,16 +82,18 @@ st.markdown("""
 
 # ═══════════════════════════════════════════════════════════════
 # ═══════════════════════════════════════════════════════════════
+# ═══════════════════════════════════════════════════════════════
 # HEADER CON FOTO BUKOWSKI
 # ═══════════════════════════════════════════════════════════════
 col_img, col_text = st.columns([1, 4])
 
 with col_img:
-    st.image(
-        "https://raw.githubusercontent.com/Bukowski1980/Statistiche-Calculo/main/Bukowski.jpeg",
-        width=80,
-        use_column_width=False
-    )
+    # Legge la foto direttamente dal repository (funziona sempre!)
+    foto_path = "Bukowski.jpeg"
+    if os.path.exists(foto_path):
+        st.image(foto_path, width=80, use_container_width=False)
+    else:
+        st.write("")
 
 with col_text:
     st.markdown("""
