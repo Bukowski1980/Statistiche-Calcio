@@ -93,18 +93,18 @@ st.markdown("""
 # HEADER
 # ═══════════════════════════════════════════════════════════════
     st.markdown("""
-    <div class="main-header" style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
-        <!-- FOTO BUKOWSKI -->
-        <img src="bukowski.png" alt="Bukowski" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);">
-        
-        <!-- TESTO -->
-        <div>
-            <div class="subtitle">ANALISI CAMPIONATI</div>
-            <h1 style="margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
-            <div class="file-info" id="fileInfo">Caricamento dati...</div>
-        </div>
+<div class="main-header" style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+    <!-- FOTO BUKOWSKI -->
+    <img src="bukowski.png" alt="Bukowski" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);">
+    
+    <!-- TESTO -->
+    <div>
+        <div class="subtitle">ANALISI CAMPIONATI</div>
+        <h1 style="margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
+        <div class="file-info" id="fileInfo">Caricamento dati...</div>
     </div>
-    """, unsafe_allow_html=True)
+</div>
+""", unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
 # CARICAMENTO DATI AUTOMATICO O MANUALE
