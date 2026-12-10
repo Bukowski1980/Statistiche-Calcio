@@ -19,7 +19,7 @@ st.markdown("""
     .main-header .subtitle { font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
     .main-header .file-info { font-size: 0.75rem; color: #666; margin-top: 5px; }
     
-        /* TAB PERSONALIZZATI - ROSSO ACCESO */
+       /* TAB PERSONALIZZATI - ROSSO ACCESO E BIANCO LEGGIBILE */
     .stTabs [data-baseweb="tab-list"] { 
         gap: 6px; 
         background-color: transparent; 
@@ -27,11 +27,13 @@ st.markdown("""
         padding: 5px 0;
     }
     
-    /* Stile base per tutti i tab */
-    .stTabs [data-baseweb="tab"] { 
-        background-color: #1a1f1d; 
-        color: #ff3b3b; /* Rosso acceso per il testo */
-        border: 2px solid #ff3b3b; /* Bordo rosso acceso */
+    /* FORZA IL COLORE BIANCO SU TUTTI I TAB (anche inattivi/su mobile) */
+    .stTabs [data-baseweb="tab"],
+    .stTabs [data-baseweb="tab"] span,
+    .stTabs [data-baseweb="tab"] div {
+        color: #ffffff !important; /* Bianco brillante forzato */
+        background-color: #1a1f1d !important;
+        border: 2px solid #ff3b3b !important; /* Bordo rosso acceso sempre visibile */
         border-radius: 8px; 
         padding: 10px 14px; 
         font-size: 0.85rem; 
@@ -39,6 +41,32 @@ st.markdown("""
         white-space: nowrap; 
         transition: all 0.3s;
         text-transform: uppercase;
+        opacity: 1 !important; /* Rimuove l'effetto "sbiadito" di Streamlit */
+    }
+    
+    /* Effetto hover */
+    .stTabs [data-baseweb="tab"]:hover { 
+        transform: translateY(-2px); 
+        box-shadow: 0 4px 15px rgba(255, 59, 59, 0.4); 
+        background-color: #2a1f1f !important;
+    }
+    
+    /* Tab SELEZIONATO: sfondo rosso pieno, testo nero (massimo contrasto) */
+    .stTabs [data-baseweb="tab"][aria-selected="true"],
+    .stTabs [data-baseweb="tab"][aria-selected="true"] span,
+    .stTabs [data-baseweb="tab"][aria-selected="true"] div {
+        background-color: #ff3b3b !important; 
+        color: #000000 !important; 
+        border-color: #ff3b3b !important; 
+        box-shadow: 0 0 20px rgba(255, 59, 59, 0.6);
+    }
+    
+    /* Ottimizzazione mobile per leggibilità */
+    @media (max-width: 768px) {
+        .stTabs [data-baseweb="tab"] { 
+            font-size: 0.75rem; 
+            padding: 8px 10px; 
+        }
     }
     
     /* Effetto hover */
