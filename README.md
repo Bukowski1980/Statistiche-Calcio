@@ -1,2 +1,2 @@
 # Statistiche-Calcio
-Statistiche dettagliate campiona ti
+Statistiche dettagliate campionati
