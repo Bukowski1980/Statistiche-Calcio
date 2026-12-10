@@ -81,18 +81,28 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
+# ═══════════════════════════════════════════════════════════════
 # HEADER CON FOTO BUKOWSKI
 # ═══════════════════════════════════════════════════════════════
-st.markdown("""
-<div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
-    <img src="https://raw.githubusercontent.com/Bukowski1980/Statistiche-Calculo/main/Bukowski.jpeg" alt="Bukowski" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);">
-    <div>
+col_img, col_text = st.columns([1, 4])
+
+with col_img:
+    st.image(
+        "https://raw.githubusercontent.com/Bukowski1980/Statistiche-Calculo/main/Bukowski.jpeg",
+        width=80,
+        use_column_width=False
+    )
+
+with col_text:
+    st.markdown("""
+    <div style="margin-top: 10px;">
         <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
         <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
         <div style="font-size: 0.75rem; color: #666; margin-top: 5px;" id="fileInfo">Caricamento dati...</div>
     </div>
-</div>
-""", unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
+
+st.markdown("<br>", unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
 # CARICAMENTO DATI AUTOMATICO O MANUALE
