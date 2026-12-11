@@ -45,7 +45,7 @@ if not st.session_state.authenticated:
 # ═══════════════════════════════════════════════════════════════
 # 2️⃣ GATE DONAZIONE POSTEPAY (VERSIONE CORRETTA)
 # ═══════════════════════════════════════════════════════════════
-POSTEPAY_LINK = "https://www.paypal.com/paypalme/Bukowski1980"
+POSTEPAY_LINK = "https://www.paypal.com/paypalme/Bukowski1980/1"
 DONATION_KEYWORD = "BUKOWSKI2026"  # CAMBIA CON LA TUA PAROLA CHIAVE
 MY_POSTEPAY_NUMBER = "4023-6010-2543-6478"  # IL TUO NUMERO DI CARTA
 
