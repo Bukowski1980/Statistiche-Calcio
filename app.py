@@ -14,7 +14,7 @@ st.set_page_config(page_title="📊 Bukowski Stats", layout="wide", page_icon="�
 # ═══════════════════════════════════════════════════════════════
 # 1️⃣ PROTEZIONE PASSWORD
 # ═══════════════════════════════════════════════════════════════
-PASSWORD = "calcio"  # CAMBIA CON LA TUA PASSWORD
+PASSWORD = "bukowski1980"  # CAMBIA CON LA TUA PASSWORD
 
 if 'authenticated' not in st.session_state:
     st.session_state.authenticated = False
@@ -42,16 +42,17 @@ if not st.session_state.authenticated:
     st.stop()
 
 # ═══════════════════════════════════════════════════════════════
-# 2️⃣ GATE DONAZIONE POSTEPAY
+# 2️⃣ GATE DONAZIONE POSTEPAY (OPZIONE 1 - LINK GENERICO)
 # ═══════════════════════════════════════════════════════════════
-POSTEPAY_LINK = "https://www.postepay.it/ricarica-online"  # CAMBIA CON IL TUO LINK REALE
+POSTEPAY_LINK = "https://www.postepay.it/ricarica-online"
 DONATION_KEYWORD = "BUKOWSKI2026"  # CAMBIA CON LA TUA PAROLA CHIAVE
+MY_POSTEPAY_NUMBER = "XXXX-XXXX-XXXX-XXXX"  # ⚠️ INSERISCI QUI IL TUO NUMERO DI CARTA
 
 if 'paid_access' not in st.session_state:
     st.session_state.paid_access = False
 
 if not st.session_state.paid_access:
-    html_donazione = """
+    html_donazione = f"""
     <div style="display: flex; justify-content: center; align-items: center; height: 70vh;">
         <div style="background: linear-gradient(145deg, #111816 0%, #0d1210 100%); padding: 40px; border-radius: 16px; 
                     border: 2px solid #FFD700; text-align: center; max-width: 450px; box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);">
@@ -62,14 +63,19 @@ if not st.session_state.paid_access:
                 sulla mia Postepay. Il tuo supporto mantiene il progetto attivo!
             </p>
             
-            <a href=""" + '"' + POSTEPAY_LINK + '"' + """ target="_blank" style="display: inline-block; background: #FFD700; color: #000; 
+            <a href="{POSTEPAY_LINK}" target="_blank" style="display: inline-block; background: #FFD700; color: #000; 
                padding: 14px 30px; border-radius: 8px; font-weight: 800; font-size: 1.1rem; 
                text-decoration: none; margin-bottom: 25px;">
-                💳 Dona 1€ su Postepay
+                💳 Vai alla Ricarica Postepay
             </a>
             
+            <div style="background: #1a1f1d; padding: 15px; border-radius: 8px; border: 1px dashed #FFD700; margin-bottom: 20px;">
+                <p style="color: #8a8a8a; font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Numero Carta da Inserire</p>
+                <p style="color: #ffffff; font-size: 1.3rem; font-weight: 700; font-family: monospace; letter-spacing: 2px;">{MY_POSTEPAY_NUMBER}</p>
+            </div>
+            
             <p style="color: #8a8a8a; font-size: 0.85rem; margin-bottom: 15px;">
-                Dopo aver donato, inserisci la parola chiave qui sotto:
+                Dopo aver effettuato la ricarica, inserisci la parola chiave qui sotto:
             </p>
         </div>
     </div>
@@ -157,9 +163,9 @@ if os.path.exists(foto_path):
 else:
     foto_src = ""
 
-html_header = """
+html_header = f"""
 <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
-    <img src=""" + '"' + foto_src + '"' + """ style="width: 120px; height: auto; border-radius: 8px;">
+    <img src="{foto_src}" style="width: 120px; height: auto; border-radius: 8px;">
     <div>
         <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
         <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
@@ -182,9 +188,6 @@ if os.path.exists(GITHUB_EXCEL_FILE):
     except Exception: pass
 
 if not uploaded_file:
-    uploaded_file = st.file_uploader("📁 Carica Excel", type=['xlsx', 'xls'], label_visibility="collapsed")
-
-if not uploaded_file:
     html_upload = '<div class="upload-box"><p style="color: #8a8a8a; font-size: 0.9rem;">📁 Nessun file trovato. Carica Excel.</p></div>'
     st.markdown(html_upload, unsafe_allow_html=True)
     st.stop()
@@ -192,7 +195,7 @@ if not uploaded_file:
 xls = pd.ExcelFile(uploaded_file)
 sheet_names = [s for s in xls.sheet_names if not s.lower().startswith('input') and 'ordinato' not in s.lower()]
 
-file_info_script = """<script>document.getElementById('fileInfo').textContent = '""" + uploaded_file.name + """ · """ + datetime.now().strftime("%d/%m %H:%M") + """';</script>"""
+file_info_script = f"""<script>document.getElementById('fileInfo').textContent = '{uploaded_file.name} · {datetime.now().strftime("%d/%m %H:%M")}';</script>"""
 st.markdown(file_info_script, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
