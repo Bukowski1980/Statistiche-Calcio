@@ -115,7 +115,7 @@ html_header = f"""
     <img src="{foto_src}" style="width: 120px; height: auto; border-radius: 8px;">
     <div>
         <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
-        <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI(per ogni esisto i campionati con la piu alta percentuale)</h1>
         <div style="font-size: 0.75rem; color: #8a8a8a; margin-top: 5px;">📅 Dati aggiornati settimanalmente</div>
     </div>
 </div>
