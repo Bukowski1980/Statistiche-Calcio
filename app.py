@@ -14,7 +14,7 @@ st.set_page_config(page_title="📊 Bukowski Stats", layout="wide", page_icon="�
 # ═══════════════════════════════════════════════════════════════
 # 1️⃣ PROTEZIONE PASSWORD
 # ═══════════════════════════════════════════════════════════════
-PASSWORD = "bukowski1980"  # CAMBIA CON LA TUA PASSWORD
+PASSWORD = "calcio"  # CAMBIA CON LA TUA PASSWORD
 
 if 'authenticated' not in st.session_state:
     st.session_state.authenticated = False
