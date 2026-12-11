@@ -14,20 +14,21 @@ st.set_page_config(page_title="📊 Bukowski Stats", layout="wide", page_icon="�
 # ═══════════════════════════════════════════════════════════════
 # 1️⃣ PROTEZIONE PASSWORD
 # ═══════════════════════════════════════════════════════════════
-PASSWORD = "bukowski1980"  # CAMBIA CON LA TUA PASSWORD
+PASSWORD = "calcio"  # CAMBIA CON LA TUA PASSWORD
 
 if 'authenticated' not in st.session_state:
     st.session_state.authenticated = False
 
 if not st.session_state.authenticated:
-    st.markdown("""
+    html_login = """
     <div style="display: flex; justify-content: center; align-items: center; height: 60vh;">
         <div style="background: #111816; padding: 30px; border-radius: 12px; border: 1px solid #1e2a25; text-align: center; max-width: 400px;">
             <h2 style="color: #ffffff; margin-bottom: 20px;">🔒 Area Riservata</h2>
             <p style="color: #8a8a8a; margin-bottom: 20px;">Inserisci la password per accedere.</p>
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """
+    st.markdown(html_login, unsafe_allow_html=True)
     
     pwd = st.text_input("", placeholder="Password...", type="password", key="pwd_input")
     
@@ -43,14 +44,14 @@ if not st.session_state.authenticated:
 # ═══════════════════════════════════════════════════════════════
 # 2️⃣ GATE DONAZIONE POSTEPAY
 # ═══════════════════════════════════════════════════════════════
-POSTEPAY_LINK = "https://postepay.it/ricarica/tuo-link-qui"  # INSERISCI IL TUO LINK REALE
+POSTEPAY_LINK = "https://www.postepay.it/ricarica-online"  # CAMBIA CON IL TUO LINK REALE
 DONATION_KEYWORD = "BUKOWSKI2026"  # CAMBIA CON LA TUA PAROLA CHIAVE
 
 if 'paid_access' not in st.session_state:
     st.session_state.paid_access = False
 
 if not st.session_state.paid_access:
-    st.markdown(f"""
+    html_donazione = """
     <div style="display: flex; justify-content: center; align-items: center; height: 70vh;">
         <div style="background: linear-gradient(145deg, #111816 0%, #0d1210 100%); padding: 40px; border-radius: 16px; 
                     border: 2px solid #FFD700; text-align: center; max-width: 450px; box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);">
@@ -61,19 +62,19 @@ if not st.session_state.paid_access:
                 sulla mia Postepay. Il tuo supporto mantiene il progetto attivo!
             </p>
             
-            <a href="{POSTEPAY_LINK}" target="_blank" style="display: inline-block; background: #FFD700; color: #000; 
+            <a href=""" + '"' + POSTEPAY_LINK + '"' + """ target="_blank" style="display: inline-block; background: #FFD700; color: #000; 
                padding: 14px 30px; border-radius: 8px; font-weight: 800; font-size: 1.1rem; 
-               text-decoration: none; margin-bottom: 25px; transition: transform 0.2s;">
+               text-decoration: none; margin-bottom: 25px;">
                 💳 Dona 1€ su Postepay
             </a>
             
             <p style="color: #8a8a8a; font-size: 0.85rem; margin-bottom: 15px;">
                 Dopo aver donato, inserisci la parola chiave qui sotto:
             </p>
-            
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """
+    st.markdown(html_donazione, unsafe_allow_html=True)
     
     keyword = st.text_input("", placeholder="Inserisci parola chiave...", key="donation_keyword")
     
@@ -156,16 +157,17 @@ if os.path.exists(foto_path):
 else:
     foto_src = ""
 
-st.markdown(f"""
+html_header = """
 <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
-    <img src="{foto_src}" style="width: 120px; height: auto; border-radius: 8px;">
+    <img src=""" + '"' + foto_src + '"' + """ style="width: 120px; height: auto; border-radius: 8px;">
     <div>
         <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
         <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
         <div style="font-size: 0.75rem; color: #666; margin-top: 5px;" id="fileInfo">Caricamento dati...</div>
     </div>
 </div>
-""", unsafe_allow_html=True)
+"""
+st.markdown(html_header, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
 # CARICAMENTO DATI
@@ -183,13 +185,15 @@ if not uploaded_file:
     uploaded_file = st.file_uploader("📁 Carica Excel", type=['xlsx', 'xls'], label_visibility="collapsed")
 
 if not uploaded_file:
-    st.markdown('<div class="upload-box"><p style="color: #8a8a8a; font-size: 0.9rem;">📁 Nessun file trovato. Carica Excel.</p></div>', unsafe_allow_html=True)
+    html_upload = '<div class="upload-box"><p style="color: #8a8a8a; font-size: 0.9rem;">📁 Nessun file trovato. Carica Excel.</p></div>'
+    st.markdown(html_upload, unsafe_allow_html=True)
     st.stop()
 
 xls = pd.ExcelFile(uploaded_file)
 sheet_names = [s for s in xls.sheet_names if not s.lower().startswith('input') and 'ordinato' not in s.lower()]
 
-st.markdown(f"""<script>document.getElementById('fileInfo').textContent = '{uploaded_file.name} · {datetime.now().strftime("%d/%m %H:%M")}';</script>""", unsafe_allow_html=True)
+file_info_script = """<script>document.getElementById('fileInfo').textContent = '""" + uploaded_file.name + """ · """ + datetime.now().strftime("%d/%m %H:%M") + """';</script>"""
+st.markdown(file_info_script, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
 # FUNZIONI DI CALCOLO
