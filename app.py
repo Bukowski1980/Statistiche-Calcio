@@ -46,7 +46,7 @@ if not st.session_state.authenticated:
 # ═══════════════════════════════════════════════════════════════
 POSTEPAY_LINK = "https://www.postepay.it/ricarica-online"
 DONATION_KEYWORD = "BUKOWSKI2026"  # CAMBIA CON LA TUA PAROLA CHIAVE
-MY_POSTEPAY_NUMBER = "XXXX-XXXX-XXXX-XXXX"  # ⚠️ INSERISCI QUI IL TUO NUMERO DI CARTA
+MY_POSTEPAY_NUMBER = "4023-6010-2543-6478"  # ⚠️ INSERISCI QUI IL TUO NUMERO DI CARTA
 
 if 'paid_access' not in st.session_state:
     st.session_state.paid_access = False
