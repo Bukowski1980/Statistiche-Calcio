@@ -43,48 +43,61 @@ if not st.session_state.authenticated:
 
 
 # ═══════════════════════════════════════════════════════════════
-# 2️⃣ GATE DONAZIONE POSTEPAY (OPZIONE 1 - LINK GENERICO)
+# 2️⃣ GATE DONAZIONE POSTEPAY (VERSIONE CORRETTA)
 # ═══════════════════════════════════════════════════════════════
 POSTEPAY_LINK = "https://www.postepay.it/ricarica-online"
 DONATION_KEYWORD = "BUKOWSKI2026"  # CAMBIA CON LA TUA PAROLA CHIAVE
-MY_POSTEPAY_NUMBER = "4023-6010-2543-6478"  # ⚠️ INSERISCI QUI IL TUO NUMERO DI CARTA
+MY_POSTEPAY_NUMBER = "4023-6010-2543-6478"  # IL TUO NUMERO DI CARTA
 
 if 'paid_access' not in st.session_state:
     st.session_state.paid_access = False
 
 if not st.session_state.paid_access:
-    # Costruiamo l'HTML usando concatenazione di stringhe per evitare errori con f-string
-    html_donazione = """
-    <div style="display: flex; justify-content: center; align-items: center; height: 70vh;">
-        <div style="background: linear-gradient(145deg, #111816 0%, #0d1210 100%); padding: 40px; border-radius: 16px; 
-                    border: 2px solid #FFD700; text-align: center; max-width: 450px; box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);">
-            
-            <h2 style="color: #FFD700; margin-bottom: 10px; font-size: 2rem;">🔒 Accesso Riservato</h2>
-            <p style="color: #e0e0e0; font-size: 1.1rem; margin-bottom: 25px; line-height: 1.5;">
-                Per consultare i pronostici è richiesta una donazione simbolica di <strong style="color:#FFD700; font-size:1.3rem;">1€</strong> 
-                sulla mia Postepay. Il tuo supporto mantiene il progetto attivo!
-            </p>
-            
-            <a href=""" + '"' + POSTEPAY_LINK + '"' + """ target="_blank" style="display: inline-block; background: #FFD700; color: #000; 
-               padding: 14px 30px; border-radius: 8px; font-weight: 800; font-size: 1.1rem; 
-               text-decoration: none; margin-bottom: 25px;">
-                💳 Vai alla Ricarica Postepay
-            </a>
-            
-            <div style="background: #1a1f1d; padding: 15px; border-radius: 8px; border: 1px dashed #FFD700; margin-bottom: 20px;">
-                <p style="color: #8a8a8a; font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Numero Carta da Inserire</p>
-                <p style="color: #ffffff; font-size: 1.3rem; font-weight: 700; font-family: monospace; letter-spacing: 2px;">""" + MY_POSTEPAY_NUMBER + """</p>
-            </div>
-            
-            <p style="color: #8a8a8a; font-size: 0.85rem; margin-bottom: 15px;">
-                Dopo aver effettuato la ricarica, inserisci la parola chiave qui sotto:
-            </p>
-        </div>
-    </div>
-    """
+    # Costruiamo l'HTML pezzo per pezzo
+    html_parts = []
     
+    # Contenitore principale
+    html_parts.append('<div style="display: flex; justify-content: center; align-items: center; height: 70vh;">')
+    html_parts.append('<div style="background: linear-gradient(145deg, #111816 0%, #0d1210 100%); padding: 40px; border-radius: 16px; ')
+    html_parts.append('border: 2px solid #FFD700; text-align: center; max-width: 450px; box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);">')
+    
+    # Titolo
+    html_parts.append('<h2 style="color: #FFD700; margin-bottom: 10px; font-size: 2rem;">🔒 Accesso Riservato</h2>')
+    
+    # Descrizione
+    html_parts.append('<p style="color: #e0e0e0; font-size: 1.1rem; margin-bottom: 25px; line-height: 1.5;">')
+    html_parts.append('Per consultare i pronostici è richiesta una donazione simbolica di ')
+    html_parts.append('<strong style="color:#FFD700; font-size:1.3rem;">1€</strong> ')
+    html_parts.append('sulla mia Postepay. Il tuo supporto mantiene il progetto attivo!')
+    html_parts.append('</p>')
+    
+    # Pulsante Postepay
+    html_parts.append(f'<a href="{POSTEPAY_LINK}" target="_blank" style="display: inline-block; background: #FFD700; color: #000; ')
+    html_parts.append('padding: 14px 30px; border-radius: 8px; font-weight: 800; font-size: 1.1rem; ')
+    html_parts.append('text-decoration: none; margin-bottom: 25px;">')
+    html_parts.append('💳 Vai alla Ricarica Postepay')
+    html_parts.append('</a>')
+    
+    # Box numero carta
+    html_parts.append('<div style="background: #1a1f1d; padding: 15px; border-radius: 8px; border: 1px dashed #FFD700; margin-bottom: 20px;">')
+    html_parts.append('<p style="color: #8a8a8a; font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Numero Carta da Inserire</p>')
+    html_parts.append(f'<p style="color: #ffffff; font-size: 1.3rem; font-weight: 700; font-family: monospace; letter-spacing: 2px;">{MY_POSTEPAY_NUMBER}</p>')
+    html_parts.append('</div>')
+    
+    # Istruzioni parola chiave
+    html_parts.append('<p style="color: #8a8a8a; font-size: 0.85rem; margin-bottom: 15px;">')
+    html_parts.append('Dopo aver effettuato la ricarica, inserisci la parola chiave qui sotto:')
+    html_parts.append('</p>')
+    
+    # Chiudi contenitori
+    html_parts.append('</div>')
+    html_parts.append('</div>')
+    
+    # Uniamo tutto e mostriamo
+    html_donazione = ''.join(html_parts)
     st.markdown(html_donazione, unsafe_allow_html=True)
     
+    # Input parola chiave
     keyword = st.text_input("", placeholder="Inserisci parola chiave...", key="donation_keyword")
     
     if keyword and keyword.strip().upper() == DONATION_KEYWORD:
