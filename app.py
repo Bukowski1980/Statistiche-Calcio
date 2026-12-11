@@ -41,6 +41,7 @@ if not st.session_state.authenticated:
     
     st.stop()
 
+
 # ═══════════════════════════════════════════════════════════════
 # 2️⃣ GATE DONAZIONE POSTEPAY (OPZIONE 1 - LINK GENERICO)
 # ═══════════════════════════════════════════════════════════════
@@ -52,7 +53,8 @@ if 'paid_access' not in st.session_state:
     st.session_state.paid_access = False
 
 if not st.session_state.paid_access:
-    html_donazione = f"""
+    # Costruiamo l'HTML usando concatenazione di stringhe per evitare errori con f-string
+    html_donazione = """
     <div style="display: flex; justify-content: center; align-items: center; height: 70vh;">
         <div style="background: linear-gradient(145deg, #111816 0%, #0d1210 100%); padding: 40px; border-radius: 16px; 
                     border: 2px solid #FFD700; text-align: center; max-width: 450px; box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);">
@@ -63,7 +65,7 @@ if not st.session_state.paid_access:
                 sulla mia Postepay. Il tuo supporto mantiene il progetto attivo!
             </p>
             
-            <a href="{POSTEPAY_LINK}" target="_blank" style="display: inline-block; background: #FFD700; color: #000; 
+            <a href=""" + '"' + POSTEPAY_LINK + '"' + """ target="_blank" style="display: inline-block; background: #FFD700; color: #000; 
                padding: 14px 30px; border-radius: 8px; font-weight: 800; font-size: 1.1rem; 
                text-decoration: none; margin-bottom: 25px;">
                 💳 Vai alla Ricarica Postepay
@@ -71,7 +73,7 @@ if not st.session_state.paid_access:
             
             <div style="background: #1a1f1d; padding: 15px; border-radius: 8px; border: 1px dashed #FFD700; margin-bottom: 20px;">
                 <p style="color: #8a8a8a; font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Numero Carta da Inserire</p>
-                <p style="color: #ffffff; font-size: 1.3rem; font-weight: 700; font-family: monospace; letter-spacing: 2px;">{MY_POSTEPAY_NUMBER}</p>
+                <p style="color: #ffffff; font-size: 1.3rem; font-weight: 700; font-family: monospace; letter-spacing: 2px;">""" + MY_POSTEPAY_NUMBER + """</p>
             </div>
             
             <p style="color: #8a8a8a; font-size: 0.85rem; margin-bottom: 15px;">
@@ -80,6 +82,7 @@ if not st.session_state.paid_access:
         </div>
     </div>
     """
+    
     st.markdown(html_donazione, unsafe_allow_html=True)
     
     keyword = st.text_input("", placeholder="Inserisci parola chiave...", key="donation_keyword")
