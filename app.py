@@ -45,7 +45,7 @@ if not st.session_state.authenticated:
 # ═══════════════════════════════════════════════════════════════
 # 2️⃣ GATE DONAZIONE POSTEPAY (VERSIONE CORRETTA)
 # ═══════════════════════════════════════════════════════════════
-POSTEPAY_LINK = "https://www.poste.it/online/ricarica-postepay.html""
+POSTEPAY_LINK = "https://www.poste.it/online/ricarica-postepay.html"
 DONATION_KEYWORD = "BUKOWSKI2026"  # CAMBIA CON LA TUA PAROLA CHIAVE
 MY_POSTEPAY_NUMBER = "4023-6010-2543-6478"  # IL TUO NUMERO DI CARTA
 
