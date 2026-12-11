@@ -45,7 +45,7 @@ if not st.session_state.authenticated:
 # 2️⃣ GATE DONAZIONE PAYPAL
 # ═══════════════════════════════════════════════════════════════
 PAYPAL_LINK = "https://www.paypal.com/paypalme/Bukowski1980/1"
-DONATION_KEYWORD = "mcff1980"
+DONATION_KEYWORD = "MCFF1980"
 
 if 'paid_access' not in st.session_state:
     st.session_state.paid_access = False
