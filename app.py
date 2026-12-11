@@ -7,133 +7,146 @@ import base64
 from io import BytesIO
 
 # ═══════════════════════════════════════════════════════════════
-# CONFIGURAZIONE PAGINA E TEMA DARK OTTIMIZZATO MOBILE
+# CONFIGURAZIONE PAGINA
 # ═══════════════════════════════════════════════════════════════
 st.set_page_config(page_title="📊 Bukowski Stats", layout="wide", page_icon="⚽")
 
+# ═══════════════════════════════════════════════════════════════
+# 1️⃣ PROTEZIONE PASSWORD
+# ═══════════════════════════════════════════════════════════════
+PASSWORD = "bukowski1980"  # CAMBIA CON LA TUA PASSWORD
+
+if 'authenticated' not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+    st.markdown("""
+    <div style="display: flex; justify-content: center; align-items: center; height: 60vh;">
+        <div style="background: #111816; padding: 30px; border-radius: 12px; border: 1px solid #1e2a25; text-align: center; max-width: 400px;">
+            <h2 style="color: #ffffff; margin-bottom: 20px;">🔒 Area Riservata</h2>
+            <p style="color: #8a8a8a; margin-bottom: 20px;">Inserisci la password per accedere.</p>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    pwd = st.text_input("", placeholder="Password...", type="password", key="pwd_input")
+    
+    if pwd:
+        if pwd == PASSWORD:
+            st.session_state.authenticated = True
+            st.rerun()
+        else:
+            st.error("❌ Password errata!")
+    
+    st.stop()
+
+# ═══════════════════════════════════════════════════════════════
+# 2️⃣ GATE DONAZIONE POSTEPAY
+# ═══════════════════════════════════════════════════════════════
+POSTEPAY_LINK = "https://postepay.it/ricarica/tuo-link-qui"  # INSERISCI IL TUO LINK REALE
+DONATION_KEYWORD = "BUKOWSKI2026"  # CAMBIA CON LA TUA PAROLA CHIAVE
+
+if 'paid_access' not in st.session_state:
+    st.session_state.paid_access = False
+
+if not st.session_state.paid_access:
+    st.markdown(f"""
+    <div style="display: flex; justify-content: center; align-items: center; height: 70vh;">
+        <div style="background: linear-gradient(145deg, #111816 0%, #0d1210 100%); padding: 40px; border-radius: 16px; 
+                    border: 2px solid #FFD700; text-align: center; max-width: 450px; box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);">
+            
+            <h2 style="color: #FFD700; margin-bottom: 10px; font-size: 2rem;">🔒 Accesso Riservato</h2>
+            <p style="color: #e0e0e0; font-size: 1.1rem; margin-bottom: 25px; line-height: 1.5;">
+                Per consultare i pronostici è richiesta una donazione simbolica di <strong style="color:#FFD700; font-size:1.3rem;">1€</strong> 
+                sulla mia Postepay. Il tuo supporto mantiene il progetto attivo!
+            </p>
+            
+            <a href="{POSTEPAY_LINK}" target="_blank" style="display: inline-block; background: #FFD700; color: #000; 
+               padding: 14px 30px; border-radius: 8px; font-weight: 800; font-size: 1.1rem; 
+               text-decoration: none; margin-bottom: 25px; transition: transform 0.2s;">
+                💳 Dona 1€ su Postepay
+            </a>
+            
+            <p style="color: #8a8a8a; font-size: 0.85rem; margin-bottom: 15px;">
+                Dopo aver donato, inserisci la parola chiave qui sotto:
+            </p>
+            
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    keyword = st.text_input("", placeholder="Inserisci parola chiave...", key="donation_keyword")
+    
+    if keyword and keyword.strip().upper() == DONATION_KEYWORD:
+        st.session_state.paid_access = True
+        st.rerun()
+    elif keyword:
+        st.error("❌ Parola chiave errata. Controlla e riprova.")
+    
+    st.stop()
+
+# ═══════════════════════════════════════════════════════════════
+# CSS STYLES (Tab gialli + Layout ottimizzato)
+# ═══════════════════════════════════════════════════════════════
 st.markdown("""
 <style>
-    /* TEMA DARK GLOBALE */
     .stApp { background-color: #0a0f0d; color: #e0e0e0; }
     
-    /* HEADER COMPATTO */
-    .main-header .subtitle { font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
-    .main-header .file-info { font-size: 0.75rem; color: #666; margin-top: 5px; }
-    
-    /* ═══════════════════════════════════════════════════════════
-           /* TAB PERSONALIZZATI - GIALLO ACCESO */
-    .stTabs [data-baseweb="tab-list"] { 
-        gap: 6px; 
-        background-color: transparent; 
-        overflow-x: auto;
-        padding: 5px 0;
+    /* TAB GIALLI ACCESI - LEGGIBILI SEMPRE */
+    .stTabs [data-baseweb="tab-list"] { gap: 6px; background-color: transparent; overflow-x: auto; padding: 5px 0; }
+    .stTabs [data-baseweb="tab"], .stTabs [data-baseweb="tab"] *, .stTabs [data-baseweb="tab"] span, .stTabs [data-baseweb="tab"] div, .stTabs [data-baseweb="tab"] p {
+        color: #ffffff !important; font-weight: 700 !important;
     }
-    
-    /* FORZA IL BIANCO SU TUTTI GLI ELEMENTI INTERNI DEL TAB INATTIVO */
-    .stTabs [data-baseweb="tab"],
-    .stTabs [data-baseweb="tab"] *,
-    .stTabs [data-baseweb="tab"] span,
-    .stTabs [data-baseweb="tab"] div,
-    .stTabs [data-baseweb="tab"] p {
-        color: #ffffff !important;
-        font-weight: 700 !important;
-    }
-    
-    /* Stile contenitore tab inattivo */
     .stTabs [data-baseweb="tab"] {
-        background-color: #1a1f1d !important;
-        border: 2px solid #FFD700 !important; /* Bordo giallo acceso */
-        border-radius: 8px;
-        padding: 10px 14px;
-        font-size: 0.85rem;
-        white-space: nowrap;
-        transition: all 0.3s;
-        text-transform: uppercase;
-        opacity: 1 !important;
+        background-color: #1a1f1d !important; border: 2px solid #FFD700 !important; border-radius: 8px;
+        padding: 10px 14px; font-size: 0.85rem; white-space: nowrap; transition: all 0.3s; text-transform: uppercase; opacity: 1 !important;
     }
+    .stTabs [data-baseweb="tab"]:hover { background-color: #FFD700 !important; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5); }
+    .stTabs [data-baseweb="tab"]:hover * { color: #000000 !important; }
+    .stTabs [data-baseweb="tab"][aria-selected="true"] { background-color: #FFD700 !important; border-color: #FFD700 !important; box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+    .stTabs [data-baseweb="tab"][aria-selected="true"] * { color: #000000 !important; }
+    @media (max-width: 768px) { .stTabs [data-baseweb="tab"] { font-size: 0.75rem; padding: 8px 10px; } }
     
-    /* Hover: diventa giallo con testo nero */
-    .stTabs [data-baseweb="tab"]:hover {
-        background-color: #FFD700 !important;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
-    }
-    .stTabs [data-baseweb="tab"]:hover * {
-        color: #000000 !important;
-    }
-    
-    /* Tab SELEZIONATO: giallo pieno, testo nero (massimo contrasto) */
-    .stTabs [data-baseweb="tab"][aria-selected="true"] {
-        background-color: #FFD700 !important;
-        border-color: #FFD700 !important;
-        box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-    }
-    .stTabs [data-baseweb="tab"][aria-selected="true"] * {
-        color: #000000 !important;
-    }
-    
-    /* Mobile ottimizzato */
-    @media (max-width: 768px) {
-        .stTabs [data-baseweb="tab"] {
-            font-size: 0.75rem;
-            padding: 8px 10px;
-        }
-    }
-    
-    /* CARD RIASSUNTIVE (KPI) */
+    /* KPI CARDS */
     .kpi-card { background: linear-gradient(145deg, #111816 0%, #0d1210 100%); border: 1px solid #1e2a25; border-radius: 8px; padding: 12px 15px; margin-bottom: 8px; }
     .kpi-card .label { font-size: 0.6rem; color: #8a8a8a; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
     .kpi-card .value { font-size: 1.5rem; font-weight: 800; color: #ffffff; margin: 0; }
     @media (min-width: 768px) { .kpi-card .value { font-size: 2rem; } }
     .kpi-card .sub { font-size: 0.75rem; color: #4ade80; margin-top: 2px; font-weight: 600; }
     
-    /* TABELLA STILIZZATA MOBILE-FIRST */
+    /* TABELLA */
     .custom-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     @media (min-width: 768px) { .custom-table { font-size: 0.9rem; } }
-    
-    .custom-table thead th { 
-        background-color: #111816; color: #8a8a8a; font-size: 0.6rem; 
-        letter-spacing: 1px; text-transform: uppercase; padding: 8px 4px; 
-        text-align: left; border-bottom: 1px solid #1e2a25; font-weight: 600; 
-        position: sticky; top: 0; z-index: 10;
-    }
+    .custom-table thead th { background-color: #111816; color: #8a8a8a; font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase; padding: 8px 4px; text-align: left; border-bottom: 1px solid #1e2a25; font-weight: 600; position: sticky; top: 0; z-index: 10; }
     .custom-table tbody tr { border-bottom: 1px solid #1a201d; transition: background 0.15s; }
     .custom-table tbody tr:hover { background-color: #151d1a; }
     .custom-table td { padding: 8px 4px; vertical-align: middle; white-space: nowrap; }
-    
     .custom-table .row-num { color: #666; font-weight: 600; width: 20px; font-size: 0.7rem; }
     .custom-table .campionato { font-weight: 700; color: #ffffff; max-width: 80px; overflow: hidden; text-overflow: ellipsis; }
-    
     .col-partite { color: #e0e0e0; font-weight: 600; text-align: center; }
     .col-pct { color: #ffffff; font-weight: 700; text-align: center; }
     .col-si { color: #4ade80; font-weight: 700; text-align: center; }
     .col-no { color: #ef4444; font-weight: 700; text-align: center; }
-    
     .pct-cell { display: flex; align-items: center; gap: 4px; min-width: 60px; }
     .pct-bar-bg { flex: 1; height: 4px; background-color: #1e2a25; border-radius: 2px; overflow: hidden; min-width: 20px; }
     .pct-bar-fill { height: 100%; background: linear-gradient(90deg, #4ade80, #22d3ee); border-radius: 2px; }
     .pct-val { font-weight: 700; color: #ffffff; font-size: 0.7rem; min-width: 28px; text-align: right; }
-    
     .col-roi-pos { color: #4ade80; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
     .col-roi-neg { color: #ef4444; font-weight: 700; font-family: monospace; font-size: 0.8rem; }
-    
     .badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.5px; }
     .badge-ottimo { background-color: #4ade80; color: #000; }
     .badge-buono { background-color: #22d3ee; color: #000; }
     .badge-medio { background-color: #fbbf24; color: #000; }
     .badge-scarso { background-color: #ef4444; color: #fff; }
-    
     .search-container input, [data-baseweb="select"] > div { background-color: #111816 !important; border: 1px solid #1e2a25 !important; color: #e0e0e0 !important; border-radius: 6px !important; font-size: 0.8rem !important; }
     [data-baseweb="select"] > div > div { color: #e0e0e0 !important; }
-    
     #MainMenu {visibility: hidden;} footer {visibility: hidden;} .stDeployButton {display: none;}
-    
     .upload-box { background: #111816; border: 2px dashed #1e2a25; border-radius: 8px; padding: 20px; text-align: center; margin: 15px 0; }
 </style>
 """, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
-# HEADER CON FOTO BUKOWSKI (base64 per funzionamento garantito)
+# HEADER CON FOTO BUKOWSKI (Base64)
 # ═══════════════════════════════════════════════════════════════
 foto_path = "Bukowski.jpeg"
 if os.path.exists(foto_path):
@@ -155,18 +168,16 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
-# CARICAMENTO DATI AUTOMATICO O MANUALE
+# CARICAMENTO DATI
 # ═══════════════════════════════════════════════════════════════
 GITHUB_EXCEL_FILE = "statistiche_campionati_ordinate_SI.xlsx"
-
 uploaded_file = None
 if os.path.exists(GITHUB_EXCEL_FILE):
     try:
         with open(GITHUB_EXCEL_FILE, "rb") as f:
             uploaded_file = BytesIO(f.read())
             uploaded_file.name = GITHUB_EXCEL_FILE
-    except Exception:
-        pass
+    except Exception: pass
 
 if not uploaded_file:
     uploaded_file = st.file_uploader("📁 Carica Excel", type=['xlsx', 'xls'], label_visibility="collapsed")
@@ -175,24 +186,16 @@ if not uploaded_file:
     st.markdown('<div class="upload-box"><p style="color: #8a8a8a; font-size: 0.9rem;">📁 Nessun file trovato. Carica Excel.</p></div>', unsafe_allow_html=True)
     st.stop()
 
-# ═══════════════════════════════════════════════════════════════
-# LETTURA DATI
-# ═══════════════════════════════════════════════════════════════
 xls = pd.ExcelFile(uploaded_file)
 sheet_names = [s for s in xls.sheet_names if not s.lower().startswith('input') and 'ordinato' not in s.lower()]
 
-st.markdown(f"""
-<script>
-document.getElementById('fileInfo').textContent = '{uploaded_file.name} · {datetime.now().strftime("%d/%m %H:%M")}';
-</script>
-""", unsafe_allow_html=True)
+st.markdown(f"""<script>document.getElementById('fileInfo').textContent = '{uploaded_file.name} · {datetime.now().strftime("%d/%m %H:%M")}';</script>""", unsafe_allow_html=True)
 
 # ═══════════════════════════════════════════════════════════════
 # FUNZIONI DI CALCOLO
 # ═══════════════════════════════════════════════════════════════
 def process_sheet(sheet_name):
     df_raw = pd.read_excel(xls, sheet_name=sheet_name, header=None)
-    
     header_row = 0
     for i in range(min(10, len(df_raw))):
         row_str = ' '.join([str(c).upper() for c in df_raw.iloc[i] if pd.notna(c)])
@@ -216,12 +219,10 @@ def process_sheet(sheet_name):
     if missing: return None
     
     df.rename(columns=col_map, inplace=True)
-    
     for col in ['PARTITE', 'NO', 'SI']:
         df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype(int)
     
-    df = df[df['CAMPIONATO'].notna() & (df['CAMPIONATO'].astype(str).str.strip() != '')]
-    df = df.reset_index(drop=True)
+    df = df[df['CAMPIONATO'].notna() & (df['CAMPIONATO'].astype(str).str.strip() != '')].reset_index(drop=True)
     
     df['% SI'] = (df['SI'] / df['PARTITE'].replace(0, float('nan')) * 100).round(1)
     df['ROI @1.80'] = ((df['SI'] / df['PARTITE'].replace(0, float('nan')) * 1.80) - 1)
@@ -235,7 +236,6 @@ def process_sheet(sheet_name):
     
     df[['VALUTAZIONE', 'VAL_CLASS']] = pd.DataFrame(df['ROI @1.80'].apply(valuta).tolist(), index=df.index)
     df['ROI @1.80'] = df['ROI @1.80'].round(3)
-    
     return df
 
 # ═══════════════════════════════════════════════════════════════
@@ -246,7 +246,6 @@ tabs = st.tabs(sheet_names)
 for tab, sheet_name in zip(tabs, sheet_names):
     with tab:
         df = process_sheet(sheet_name)
-        
         if df is None:
             st.error(f"❌ Errore lettura '{sheet_name}'")
             continue
@@ -258,29 +257,21 @@ for tab, sheet_name in zip(tabs, sheet_names):
         n_ottimi_buoni = len(df[df['VAL_CLASS'].isin(['ottimo', 'buono'])])
         
         col1, col2, col3 = st.columns(3)
-        with col1:
-            st.markdown(f'<div class="kpi-card"><div class="label">MIGLIOR</div><div class="value">{best_camp[:10].upper()}</div><div class="sub">{best_pct}% SI</div></div>', unsafe_allow_html=True)
-        with col2:
-            st.markdown(f'<div class="kpi-card"><div class="label">MEDIA % SI</div><div class="value">{media_si:.1f}%</div><div class="sub">{len(df)} leghe</div></div>', unsafe_allow_html=True)
-        with col3:
-            st.markdown(f'<div class="kpi-card"><div class="label">TOP</div><div class="value">{n_ottimi_buoni}</div><div class="sub">su {len(df)}</div></div>', unsafe_allow_html=True)
+        with col1: st.markdown(f'<div class="kpi-card"><div class="label">MIGLIOR</div><div class="value">{best_camp[:10].upper()}</div><div class="sub">{best_pct}% SI</div></div>', unsafe_allow_html=True)
+        with col2: st.markdown(f'<div class="kpi-card"><div class="label">MEDIA % SI</div><div class="value">{media_si:.1f}%</div><div class="sub">{len(df)} leghe</div></div>', unsafe_allow_html=True)
+        with col3: st.markdown(f'<div class="kpi-card"><div class="label">TOP</div><div class="value">{n_ottimi_buoni}</div><div class="sub">su {len(df)}</div></div>', unsafe_allow_html=True)
         
         st.markdown("<br>", unsafe_allow_html=True)
         
         search_col, sort_col = st.columns([2, 1])
-        with search_col:
-            search_term = st.text_input("", placeholder="Cerca...", key=f"search_{sheet_name}", label_visibility="collapsed")
-        with sort_col:
-            sort_option = st.selectbox("", options=["% SI", "ROI", "Partite"], key=f"sort_{sheet_name}", label_visibility="collapsed")
+        with search_col: search_term = st.text_input("", placeholder="Cerca...", key=f"search_{sheet_name}", label_visibility="collapsed")
+        with sort_col: sort_option = st.selectbox("", options=["% SI", "ROI", "Partite"], key=f"sort_{sheet_name}", label_visibility="collapsed")
         
         df_display = df.copy()
-        if search_term:
-            df_display = df_display[df_display['CAMPIONATO'].astype(str).str.contains(search_term, case=False, na=False)]
-        
+        if search_term: df_display = df_display[df_display['CAMPIONATO'].astype(str).str.contains(search_term, case=False, na=False)]
         if sort_option == "% SI": df_display = df_display.sort_values('% SI', ascending=False)
         elif sort_option == "ROI": df_display = df_display.sort_values('ROI @1.80', ascending=False)
         elif sort_option == "Partite": df_display = df_display.sort_values('PARTITE', ascending=False)
-        
         df_display = df_display.reset_index(drop=True)
         
         table_html = """<table class="custom-table"><thead><tr>
@@ -297,7 +288,6 @@ for tab, sheet_name in zip(tabs, sheet_names):
             roi = row['ROI @1.80']
             val_text = row['VALUTAZIONE']
             val_class = row['VAL_CLASS']
-            
             roi_str = f"+{roi*100:.0f}%" if roi >= 0 else f"{roi*100:.0f}%"
             roi_cls = "col-roi-pos" if roi >= 0 else "col-roi-neg"
             
