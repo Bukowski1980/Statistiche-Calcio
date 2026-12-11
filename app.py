@@ -116,7 +116,7 @@ html_header = f"""
     <div>
         <div style="font-size: 0.7rem; color: #8a8a8a; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;">ANALISI CAMPIONATI</div>
         <h1 style="font-size: 2rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.1;">LE STATISTICHE DI BUKOWSKI</h1>
-        <div style="font-size: 0.75rem; color: #666; margin-top: 5px;" id="fileInfo">Caricamento dati...</div>
+        <div style="font-size: 0.75rem; color: #8a8a8a; margin-top: 5px;">📅 Dati aggiornati settimanalmente</div>
     </div>
 </div>
 """
